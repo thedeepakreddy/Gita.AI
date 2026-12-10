@@ -170,13 +170,13 @@ const cleanLines = (s) =>
 
 /** Devanagari + IAST for one verse. */
 async function fetchSanskrit(ch, v) {
-  const d = await getJson(`https://vedicscriptures.github.io/slok/${ch}/${v}`);
+  const d = await getJson(`https://vedicscriptures.github.io/bhagavad-gita/${ch}/${v}/`);
   return { sanskrit: cleanLines(d.slok), transliteration: cleanLines(d.transliteration) };
 }
 
 /** The Sanskrit source's own verse count, used as the alignment authority. */
 async function fetchExpectedCount(ch) {
-  const d = await getJson(`https://vedicscriptures.github.io/chapter/${ch}`);
+  const d = await getJson(`https://vedicscriptures.github.io/bhagavad-gita/${ch}/`);
   return Number(d.verses_count);
 }
 
